@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Famyo × fastrr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF8EE;--bg2:#FFF1DE;--card:#FFFFFC;--card2:#FFF0E2;--line:#F2DFC8;--ink:#2A2140;--muted:#655A78;--gold:#E2574C;--gold2:#5B3FB0;--rose:#5B3FB0;--plum:#2A2140;--green:#3E8A5E;--amber:#B07A12;--red:#B4452F;--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(900px 600px at 85% -10%,rgba(240,200,110,.25),transparent 60%),radial-gradient(800px 600px at -10% 30%,rgba(124,154,114,.18),transparent 60%);z-index:-1}
+h1,h2,h3,h4.f{font-family:"Fredoka",Georgia,serif;font-weight:600;letter-spacing:-.005em;line-height:1.08}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:12px;z-index:50;margin:12px auto 0;max-width:1180px;padding:0 24px}
+.nbar{display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(255,253,248,.88);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:10px 12px 10px 22px}
+.logo{flex:none;font-family:"Fredoka",serif;font-weight:700;font-size:22px;letter-spacing:.14em}
+.logo i{font-style:normal;color:var(--gold);margin:0 6px;letter-spacing:0}
+.logo span{letter-spacing:0;font-weight:600}
+nav ul{display:flex;list-style:none;gap:2px;flex-wrap:wrap}
+nav li a{display:block;padding:7px 12px;border-radius:999px;font-size:13.5px;color:var(--muted);text-decoration:none;font-weight:500}
+nav li a:hover{background:var(--card2);color:var(--ink)}
+.eyeb{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.hero{padding:70px 0 40px}
+.hero h1{font-size:clamp(44px,6vw,78px);max-width:960px}
+.hero h1 em{font-style:italic;color:var(--gold2)}
+.lede{font-size:18.5px;color:var(--muted);max-width:860px;margin-top:22px}
+.lede b{color:var(--ink);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:36px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.stat b{display:block;font-family:"Fredoka",serif;font-size:34px;color:var(--gold2);line-height:1.05;font-weight:700}
+.stat span{font-size:13px;color:var(--muted)}
+section.band{padding:80px 0 8px}
+.sec{max-width:840px;margin-bottom:30px}
+.sec h2{font-size:clamp(34px,4.2vw,54px)}
+.sec h2 em{font-style:italic;color:var(--gold2)}
+.sec p{color:var(--muted);font-size:17px;margin-top:12px}
+/* gaps */
+.gaps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gap{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.gap .n{font-family:"Fredoka",serif;font-size:36px;color:var(--gold);line-height:1}
+.gap h3{font-size:23px;margin:10px 0 8px}
+.gap p{font-size:14.5px;color:var(--muted)}
+.gap .fx{margin-top:12px;font-size:13px;color:var(--gold2);font-weight:600}
+/* tabs */
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.tab{display:flex;gap:14px;align-items:center;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;cursor:pointer;font:inherit;color:inherit;transition:.15s}
+.tab:hover{border-color:#CDBFA6}
+.tab.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(168,88,28,.12)}
+.av{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:"Fredoka",serif;font-weight:700;font-size:24px;color:#fff;flex:none}
+.tab b{display:block;font-size:15px}
+.tab small{color:var(--muted);font-size:12.5px;line-height:1.35;display:block}
+.persona{display:none}.persona.on{display:block}
+.phead{background:linear-gradient(135deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:26px;padding:28px 30px;display:grid;grid-template-columns:1.3fr 1fr;gap:28px;margin-bottom:14px}
+.phead h3{font-size:44px}
+.phead .tag{font-size:22px;color:var(--ink);margin-top:6px;font-family:"Fredoka",serif;font-style:italic;opacity:.9}
+.phead .role{font-size:13.5px;color:var(--muted);margin-top:12px}
+.phead .quote{margin-top:16px;border-left:2px solid var(--gold);padding-left:14px;font-family:"Fredoka",serif;font-size:20px;color:var(--gold2)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;align-content:start}
+.facts h5{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
+.facts p{font-size:14px}
+.frames{display:grid;gap:14px}
+.frame{display:grid;grid-template-columns:100px 1fr 340px;gap:20px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px}
+.when{border-radius:16px;padding:14px 12px;color:#fff}
+.when b{display:block;font-family:"Fredoka",serif;font-size:36px;line-height:1}
+.when span{display:block;font-size:11.5px;font-weight:700;letter-spacing:.05em;margin-top:8px;text-transform:uppercase;opacity:.95}
+.when small{display:block;font-size:12px;opacity:.8;margin-top:4px}
+.frame h4{font-family:"Fredoka",serif;font-size:28px;line-height:1.15;font-weight:600}
+.scene{color:#4A3F37;font-size:15px;margin-top:8px}
+.q{margin-top:12px;background:var(--card2);border-radius:12px;padding:10px 14px;font-family:"Fredoka",serif;font-style:italic;font-size:18px;color:var(--gold2)}
+.prods{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.prods span{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.prods span:first-child{background:var(--gold);color:#FFFDF8;border-color:var(--gold)}
+.why{margin-top:12px;display:grid;gap:6px}
+.why p{font-size:13.5px;color:var(--muted);padding-left:12px;border-left:2px solid var(--line)}
+.why p b{color:var(--ink)}
+/* mocks */
+.mock{background:#FFF1DE;border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.dev{background:#FBF7F2;color:#1E1620;border-radius:14px;padding:14px;font-size:13px}
+.dev h5{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#8A7A88;margin-bottom:10px;display:flex;justify-content:space-between}
+.kv{display:grid;grid-template-columns:78px 1fr;gap:6px 10px;font-size:12.5px}
+.kv dt{color:#8A7A88;font-family:ui-monospace,Menlo,monospace;font-size:11.5px}
+.kv dd{font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+.tags span{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:#FFE7DA;color:#E2574C}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px;border:1px solid #E7DDE3;border-radius:10px;margin-top:6px}
+.opt b{font-size:13px}
+.opt small{display:block;color:#7D6F7B;font-size:11.5px}
+.opt.sel{border-color:#1E1620;box-shadow:inset 0 0 0 1px #1E1620}
+.opt.off{opacity:.45}
+.chip{font-size:10.5px;font-weight:700;padding:3px 7px;border-radius:999px;white-space:nowrap}
+.chip.g{background:#E3F4EC;color:#1F8A5B}.chip.a{background:#FBF0D8;color:#A27312}.chip.r{background:#FBE5E1;color:#B74131}.chip.n{background:#EFEAEE;color:#7D6F7B}
+.tot{display:flex;justify-content:space-between;font-weight:700;margin-bottom:4px}
+.chat .row{display:flex;margin-top:6px}
+.chat .row.o{justify-content:flex-end}
+.chat .b{max-width:85%;padding:8px 11px;border-radius:12px;font-size:12.5px}
+.chat .o .b{background:#2A2140;color:#F4ECE4;border-bottom-right-radius:4px}
+.chat .i .b{background:#F3E9DD;border-bottom-left-radius:4px}
+.chat .i .b em{display:block;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.08em;color:#A27312;margin-bottom:2px}
+.wa{background:#E9F6EE;color:#1E1620;border-radius:14px;padding:12px}
+.wa .hd{font-size:12px;font-weight:700;color:#0E6E45;display:flex;justify-content:space-between;margin-bottom:8px}
+.wa .msg{background:#fff;border-radius:12px;padding:10px 12px;font-size:12.8px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.wa .btns{display:grid;gap:4px;margin-top:6px}
+.wa .btns span{background:#fff;border-radius:10px;padding:7px;text-align:center;color:#1A73E8;font-weight:600;font-size:12.5px}
+.seq .st{display:grid;grid-template-columns:54px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid #EFE7EC;font-size:12px}
+.seq .st:first-of-type{border-top:0}
+.seq .st b{font-size:11.5px;color:#8A7A88}
+.seq .st small{display:block;color:#7D6F7B;font-size:11px}
+.reel{border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#E2574C,#5B3FB0 60%,#2A2140);color:#fff;padding:14px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between}
+.reel .h{font-size:11.5px;font-weight:600;opacity:.85}
+.reel .t{font-family:"Fredoka",serif;font-size:28px;line-height:1.05}
+.reel .cta{background:#fff;color:#1E1620;border-radius:8px;padding:7px;text-align:center;font-weight:700;font-size:12px}
+.big{background:linear-gradient(135deg,var(--plum),#5B3FB0);border:1px solid #5B3FB0;border-radius:14px;padding:14px 16px}
+.big b{font-family:"Fredoka",serif;font-size:30px;display:block;line-height:1.05;color:var(--gold2)}
+.big span{font-size:12.5px;color:#4A3F37}
+/* signals */
+.tagwall{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tg{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.tg h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.tg p{display:flex;flex-wrap:wrap;gap:6px}
+.tg p span{font-size:12.5px;padding:5px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line)}
+.note{font-size:12.5px;color:var(--muted);margin-top:10px}
+/* lanes */
+.lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.lane{border-radius:var(--r);padding:22px;background:var(--card);border:1px solid var(--line);border-top:4px solid}
+.lane h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.lane h3{font-size:26px;margin:6px 0 8px}
+.lane p{font-size:14.5px;color:var(--muted)}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pill{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line)}
+.pill.x{text-decoration:line-through;opacity:.5}
+.rules{margin-top:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.rule{background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:16px}
+.rule h4{font-size:15px;margin-bottom:4px;color:var(--gold2)}
+.rule p{font-size:13.5px;color:var(--muted)}
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.cm{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.cm .w{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.cm h4{font-family:"Fredoka",serif;font-size:22px;margin:4px 0 6px;font-weight:600}
+.cm p{font-size:13px;color:var(--muted)}
+.cm .ch{margin-top:10px;font-size:11.5px;color:var(--gold2);font-weight:600}
+/* table */
+.tblw{overflow-x:auto}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:14px}
+th{text-align:left;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);background:var(--card2);padding:13px 15px;border-bottom:1px solid var(--line)}
+td{padding:13px 15px;border-bottom:1px solid var(--line);vertical-align:top;color:#4A3F37}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
+/* proof */
+.proof{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.pf{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.pf b{font-family:"Fredoka",serif;font-size:34px;color:var(--gold2);display:block;line-height:1.05;font-weight:700}
+.pf h4{font-size:14px;margin-top:6px}
+.pf p{font-size:13px;color:var(--muted);margin-top:4px}
+.cta{background:linear-gradient(135deg,#2A2140,#1D1621);border:1px solid #2A2140;border-radius:30px;padding:40px;margin-top:8px}
+.cta h2{font-size:clamp(34px,4vw,52px)}
+.cta h2 em{font-style:italic;color:var(--gold2)}
+.cta p.l{color:#4A3F37;font-size:17px;margin-top:12px;max-width:760px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+.steps div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:18px}
+.steps span{font-family:"Fredoka",serif;font-size:32px;color:var(--gold)}
+.steps h3{font-size:23px;margin:2px 0 6px}
+.steps p{font-size:14px;color:#4A3F37}
+footer{padding:40px 0 60px;color:var(--muted);font-size:12.5px}
+footer p+p{margin-top:8px}
+@media(max-width:980px){
+ nav ul{display:none}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .gaps,.tabs,.phead,.tagwall,.lanes,.rules,.cal,.proof,.steps{grid-template-columns:1fr}
+ .frame{grid-template-columns:1fr}
+ .when{display:flex;gap:12px;align-items:baseline}
+}
+
+.hero h1 em,.sec h2 em{color:var(--gold)}
+.stat b,.pf b{color:var(--gold)}
+.big{background:linear-gradient(135deg,#5B3FB0,#2A2140)!important;border-color:#5B3FB0!important}
+.big b{color:#FFD66B!important}.big span{color:#E6DEF5!important}
+.cta{background:#2A2140!important;border:0!important;color:#FBF7EF}
+.cta h2 em{color:#FFD66B!important}.cta .eyeb{color:#FFD66B!important}
+.cta p.l{color:#E6DEF5!important}.steps p{color:#E6DEF5!important}.steps span{color:#FFD66B!important}
+.phead .quote{color:var(--gold)!important}
+.q{color:var(--gold2)!important}
+.prods span:first-child{color:#FFFDF8!important}
+.tab.on{border-color:var(--gold)!important}
+.chat .o .b{color:#FBF7EF}
+.mock{border-color:var(--line)}
+.dev{border:1px solid #F2DFC8}
+td{color:#4A3F37}
+h1,h2,h3,h4.f,.frame h4,.cm h4,.phead h3{font-weight:600}
+.hero h1 em,.sec h2 em,.cta h2 em{color:#5B3FB0}.cta h2 em{color:#FFD66B!important}
+</style>
+</head>
+<body>
+<nav><div class="nbar"><div class="logo">FAMYO<i>×</i><span>fastrr</span></div>
+<ul>
+<li><a href="#gaps">The gaps</a></li>
+<li><a href="#shoppers">Three parents</a></li>
+<li><a href="#grow">Grows with the child</a></li>
+<li><a href="#collect">Collect the characters</a></li>
+<li><a href="#cod">Checkout</a></li>
+<li><a href="#suite">The suite</a></li>
+<li><a href="#demo">Next step</a></li>
+</ul></div></nav>
+
+<header class="hero"><div class="wrap">
+<span class="eyeb">A proposal for Famyo · December 2026</span>
+<h1>Every character is a reason <em>to come back.</em></h1>
+<p class="lede">Famyo turns bedtime and bath time into characters kids love: glow-in-the-dark blankets, poncho towels, bedsheet sets and hooded towels for ages 1 to 13. That’s built for repeat. A child who loves one character wants the matching set. A baby towel today becomes a poncho at four and a bedsheet set at eight. And a gift can turn into a new family. fastrr makes sure famyo.in, not a marketplace, gets every one of those next orders. Three parents show how: <b>Ananya in Bengaluru</b>, fixing bedtime for her five-year-old; <b>Rohit in Lucknow</b>, sending a birthday gift to his nephew; and <b>Priya in Pune</b>, a new mother buying her baby’s first towel.</p>
+<div class="stats">
+ <div class="stat"><b>45–55%</b><span>of anonymous visitors identified</span></div>
+ <div class="stat"><b>26+</b><span>buyer tags per shopper</span></div>
+ <div class="stat"><b>10–12%</b><span>of revenue from Engage at one brand</span></div>
+ <div class="stat"><b>Up to 30%</b><span>lower RTO and better conversion</span></div>
+ <div class="stat"><b>98%</b><span>accurate delivery dates</span></div>
+</div>
+</div></header>
+
+<section class="band" id="gaps"><div class="wrap">
+<div class="sec"><span class="eyeb">Where repeat revenue leaks</span><h2>Four gaps in <em>a collectible</em> brand.</h2></div>
+<div class="gaps">
+ <div class="gap"><div class="n">01</div><h3>Repeat goes to marketplaces</h3><p>Famyo sells on its own site and on marketplaces and quick commerce. The second order often goes wherever the parent happens to be scrolling.</p><div class="fx">→ Engage on famyo.in</div></div>
+ <div class="gap"><div class="n">02</div><h3>One character, one order</h3><p>A child who loves the blanket would love the matching towel and bedsheet. Nobody tells the parent.</p><div class="fx">→ Collect-the-set journeys</div></div>
+ <div class="gap"><div class="n">03</div><h3>Kids grow, the journey stops</h3><p>From ages 1 to 13 there’s a Famyo product for every stage, but no journey that grows with the child.</p><div class="fx">→ Grow-up journeys by Signals</div></div>
+ <div class="gap"><div class="n">04</div><h3>Gifts that come back</h3><p>COD gifts sent to someone else’s home get refused, and both shipping legs are lost.</p><div class="fx">→ Checkout + RTO rules</div></div>
+</div>
+</div></section>
+
+<section class="band" id="shoppers"><div class="wrap">
+<div class="sec"><span class="eyeb">Storyboard</span><h2>Three parents, <em>three first orders.</em></h2><p>Pick one to follow the journey.</p></div>
+<div class="tabs">
+ <button class="tab on" data-k="ananya" onclick="show('ananya')"><span class="av" style="background:#5B3FB0">A</span><span><b>Ananya, 34 · Bengaluru</b><small>Bedtime battles · glow blanket · collects the set</small></span></button>
+ <button class="tab" data-k="rohit" onclick="show('rohit')"><span class="av" style="background:#E2574C">R</span><span><b>Rohit, 31 · Lucknow</b><small>Nephew’s birthday · gift to another city</small></span></button>
+ <button class="tab" data-k="priya" onclick="show('priya')"><span class="av" style="background:#2FB5A6">P</span><span><b>Priya, 29 · Pune</b><small>New mother · baby towel today, bedsheet at eight</small></span></button>
+</div>
+
+<!-- ANANYA -->
+<div class="persona on" id="p-ananya">
+ <div class="phead"><div><h3>Ananya, 34.</h3><p class="tag">Bedtime with her five-year-old takes an hour every night. A friend said the glow blanket helped.</p><p class="role">Product designer · Bengaluru · first visit from Instagram · prepaid</p><p class="quote">“If a blanket gets him into bed, I’ll buy three.”</p></div>
+ <div class="facts"><div><h5>Signals</h5><p>Parent · shops for ages 4–7 · prepaid · late-night</p></div><div><h5>Looking at</h5><p>Glow In The Dark Blankets</p></div><div><h5>Shopping for</h5><p>Her son, 5</p></div><div><h5>Active</h5><p>After 10 pm, once he’s asleep</p></div></div></div>
+ <div class="frames">
+  <div class="frame"><div class="when" style="background:#5B3FB0"><b>01</b><span>Tue 22:40</span><small>From a reel</small></div>
+   <div><h4>A tired parent at 10:40 pm, recognised.</h4><p class="scene">Ananya taps through from a reel to the glow blankets and the dinosaur bedsheet set, without signing up. Identify recognises her, and Signals tags her as a parent shopping for ages 4 to 7, active late at night.</p>
+   <div class="q">“He’d go crazy for this.”</div>
+   <div class="prods"><span>fastrr Identify</span><span>fastrr Signals</span></div>
+   <div class="why"><p><b>45–55% of anonymous visitors identified.</b> Tags describe how the parent shops. No data about the child is collected.</p></div></div>
+   <div class="mock"><div class="dev"><h5>Session · no login <span>Identified</span></h5><dl class="kv"><dt>source</dt><dd>Instagram reel</dd><dt>pages</dt><dd>Glow blankets · bedsheet sets</dd><dt>active</dt><dd>22:00–23:30</dd><dt>match</dt><dd>Ananya · Bengaluru 560076</dd></dl><div class="tags"><span>Parent</span><span>Shops ages 4–7</span><span>Prepaid</span><span>Late-night</span></div></div></div></div>
+
+  <div class="frame"><div class="when" style="background:#5B3FB0"><b>02</b><span>Tue 22:44</span><small>Questions</small></div>
+   <div><h4>“How long does the glow last? Can I machine-wash it?”</h4><p class="scene">Assist answers from Famyo’s own product care and FAQ content, and mentions the 7-day return or exchange for unused products.</p>
+   <div class="q">“Okay, the dino one.”</div>
+   <div class="prods"><span>fastrr Assist</span></div>
+   <div class="why"><p><b>24/7 answers from the brand’s own content.</b> Parents shop after bedtime, when the team is offline.</p></div></div>
+   <div class="mock"><div class="dev chat"><h5>Famyo · Assist <span>online</span></h5>
+    <div class="row o"><div class="b">how long does the glow last? and is it machine washable?</div></div>
+    <div class="row i"><div class="b"><em>ASSIST</em>Here’s how the glow works and how to wash it, from our care guide. If it isn’t right, unused products can be returned or exchanged within 7 days.</div></div>
+    <div class="row o"><div class="b">dino one please</div></div></div></div></div>
+
+  <div class="frame"><div class="when" style="background:#5B3FB0"><b>03</b><span>Tue 22:47</span><small>Checkout</small></div>
+   <div><h4>The matching set, suggested at checkout.</h4><p class="scene">Checkout shows the dino poncho towel in the same character. She adds it, pays by UPI, and sees the delivery date for her pin code.</p>
+   <div class="q">“Bath time and bedtime, sorted.”</div>
+   <div class="prods"><span>fastrr Checkout</span><span>Same-character add-on</span><span>EDD · 98% accurate</span></div>
+   <div class="why"><p><b>Bigger baskets by character,</b> not by random bestsellers.</p></div></div>
+   <div class="mock"><div class="dev"><h5>Checkout <span>Low risk</span></h5><div class="tot"><span>Glow blanket · Dino</span><span>₹[price]</span></div>
+    <div class="opt sel"><div><b>Add Poncho Towel · Dino</b><small>Same character</small></div><span class="chip g">Added</span></div>
+    <div class="opt sel"><div><b>UPI</b><small>One tap</small></div><span class="chip g">Chosen</span></div>
+    <div class="tot" style="margin-top:10px;font-size:12px;font-weight:600"><span>Delivery by</span><span>Fri</span></div></div></div></div>
+
+  <div class="frame"><div class="when" style="background:#5B3FB0"><b>04</b><span>Week 3</span><small>Collect</small></div>
+   <div><h4>“He sleeps with the dino every night.”</h4><p class="scene">Engage checks in after bedtime. When she says he loves it, it offers the dino bedsheet set to complete his room, and early access to the next character drop.</p>
+   <div class="q">“Complete the dino room? Yes.”</div>
+   <div class="prods"><span>fastrr Engage</span><span>Collect-the-set</span></div>
+   <div class="why"><p><b>Collectibility, turned into repeat orders</b> on famyo.in.</p></div></div>
+   <div class="mock"><div class="wa"><div class="hd"><span>Famyo</span><span>✓ Verified</span></div><div class="msg">Hi Ananya 🦖 How’s bedtime going? The dino bedsheet set completes his room, and our next character drops soon. Want early access?</div><div class="btns"><span>Shop the dino set</span><span>Early access</span></div></div></div></div>
+ </div>
+</div>
+
+<!-- ROHIT -->
+<div class="persona" id="p-rohit">
+ <div class="phead"><div><h3>Rohit, 31.</h3><p class="tag">His nephew turns six on Sunday in Kanpur. He wants a gift that isn’t another toy.</p><p class="role">Sales manager · Lucknow · first order · usually pays COD</p><p class="quote">“It has to reach by Saturday. And look like a proper gift.”</p></div>
+ <div class="facts"><div><h5>Signals</h5><p>Gifter · ships to another address · COD</p></div><div><h5>Looking at</h5><p>Poncho Towels, glow blankets</p></div><div><h5>Deadline</h5><p>Saturday</p></div><div><h5>Rule</h5><p>No full COD on gift addresses</p></div></div></div>
+ <div class="frames">
+  <div class="frame"><div class="when" style="background:#E2574C"><b>01</b><span>Wed 20:00</span><small>Ad</small></div>
+   <div><h4>A gift idea, found for him.</h4><p class="scene">Rohit sees a Famyo reel made with AI Studio for gifters, featuring a poncho towel in a shark character. It reaches him because Signals tags him as someone who sends gifts to kids in other cities.</p>
+   <div class="q">“A shark towel. He’ll love it.”</div>
+   <div class="prods"><span>fastrr Ads</span><span>fastrr AI Studio</span></div>
+   <div class="why"><p><b>Creative and audience, matched.</b> Gift reels shown to gifters, bedtime reels to parents.</p></div></div>
+   <div class="mock"><div class="reel"><div class="h">famyo.in · Sponsored</div><div class="t">The birthday gift they’ll use every day.</div><div class="cta">Shop gifts</div></div></div></div>
+
+  <div class="frame"><div class="when" style="background:#E2574C"><b>02</b><span>Wed 20:10</span><small>Product page</small></div>
+   <div><h4>“Will it reach Kanpur by Saturday?”</h4><p class="scene">The delivery-date widget shows Friday for his nephew’s pin code. No guesswork, no chat needed.</p>
+   <div class="q">“Friday. Done.”</div>
+   <div class="prods"><span>EDD widget</span></div>
+   <div class="why"><p><b>98% accurate dates,</b> from shipping intelligence across 8 lakh orders a day.</p></div></div>
+   <div class="mock"><div class="dev"><h5>Poncho Towel · Shark <span>EDD</span></h5><dl class="kv"><dt>deliver to</dt><dd>Kanpur 208002</dd><dt>arrives</dt><dd>Fri · before Sunday</dd><dt>accuracy</dt><dd>98%</dd></dl></div></div></div>
+
+  <div class="frame"><div class="when" style="background:#E2574C"><b>03</b><span>Wed 20:13</span><small>Checkout</small></div>
+   <div><h4>Gift to another city: no full COD.</h4><p class="scene">He enters his sister’s Kanpur address. Famyo’s rule hides full COD on gifts to someone else, since surprise COD parcels get refused. He pays by UPI and adds a hooded towel for his newborn niece.</p>
+   <div class="q">“One for each of them.”</div>
+   <div class="prods"><span>fastrr Checkout</span><span>Gift-address rule</span></div>
+   <div class="why"><p><b>Up to 30% lower RTO.</b> Gifts arrive instead of coming back.</p></div></div>
+   <div class="mock"><div class="dev"><h5>Payment <span>Gift address</span></h5><div class="tot"><span>Poncho Towel + Baby Hooded Towel</span><span>₹[cart]</span></div>
+    <div class="opt sel"><div><b>UPI</b><small>One tap</small></div><span class="chip g">Chosen</span></div>
+    <div class="opt"><div><b>Card</b><small>Saved</small></div></div>
+    <div class="opt off"><div><b>Cash on Delivery</b><small>Not available for gift orders</small></div><span class="chip n">Rule</span></div></div></div></div>
+
+  <div class="frame"><div class="when" style="background:#E2574C"><b>04</b><span>Next year</span><small>Remembered</small></div>
+   <div><h4>The next birthday, remembered.</h4><p class="scene">Engage saves the occasion and reminds Rohit a week before next year’s birthday. When his sister reorders for the kids, Identify links her as a new customer.</p>
+   <div class="q">“Same time next year? Remind me.”</div>
+   <div class="prods"><span>fastrr Engage</span><span>fastrr Identify</span></div>
+   <div class="why"><p><b>One gift, two families.</b> The gifter returns, and the receiving parent becomes a customer.</p></div></div>
+   <div class="mock"><div class="big"><b>1 gift → 2 buyers</b><span>(illustrative)</span></div></div></div>
+ </div>
+</div>
+
+<!-- PRIYA -->
+<div class="persona" id="p-priya">
+ <div class="phead"><div><h3>Priya, 29.</h3><p class="tag">Her daughter is four months old. She wants a soft hooded towel that looks cute in photos.</p><p class="role">Teacher on maternity leave · Pune · first order · prepaid</p><p class="quote">“Everything for her has to be soft. And cute.”</p></div>
+ <div class="facts"><div><h5>Signals</h5><p>New parent · shops baby range · prepaid</p></div><div><h5>Bought</h5><p>Baby Hooded Towel</p></div><div><h5>Next</h5><p>Poncho towel at toddler age</p></div><div><h5>Journey</h5><p>Ages 1 to 13</p></div></div></div>
+ <div class="frames">
+  <div class="frame"><div class="when" style="background:#2FB5A6"><b>01</b><span>Month 0</span><small>First order</small></div>
+   <div><h4>A first order that starts a 13-year journey.</h4><p class="scene">Priya buys a baby hooded towel. Signals notes she shops the baby range, from the product she chose. Nothing about her daughter is asked or stored.</p>
+   <div class="q">“The bunny one. So cute.”</div>
+   <div class="prods"><span>fastrr Checkout</span><span>fastrr Signals</span></div>
+   <div class="why"><p><b>Stage from the product, not the child.</b> The size and range she buys are enough.</p></div></div>
+   <div class="mock"><div class="dev"><h5>Signals <span>From purchase</span></h5><dl class="kv"><dt>bought</dt><dd>Baby Hooded Towel · Bunny</dd><dt>range</dt><dd>Baby</dd><dt>next stage</dt><dd>Toddler · poncho towels</dd></dl><div class="tags"><span>New parent</span><span>Baby range</span><span>Prepaid</span></div></div></div></div>
+
+  <div class="frame"><div class="when" style="background:#2FB5A6"><b>02</b><span>Year 1</span><small>Toddler</small></div>
+   <div><h4>The towel she’ll grow into.</h4><p class="scene">As her daughter moves into the toddler range, Engage introduces the poncho towels in the bunny’s friends, at the hour Priya usually shops.</p>
+   <div class="q">“She’s walking now. Poncho time.”</div>
+   <div class="prods"><span>fastrr Engage</span><span>Grow-up journey</span></div>
+   <div class="why"><p><b>The next product at the next stage,</b> on famyo.in instead of a marketplace search.</p></div></div>
+   <div class="mock"><div class="wa"><div class="hd"><span>Famyo</span><span>✓ Verified</span></div><div class="msg">Hi Priya 🐰 Ready for the next size up? Our poncho towels are made for little ones who are on the move.</div><div class="btns"><span>Shop poncho towels</span><span>Not yet</span></div></div></div></div>
+
+  <div class="frame"><div class="when" style="background:#2FB5A6"><b>03</b><span>Year 4</span><small>Own room</small></div>
+   <div><h4>Her first own bed, her first glow blanket.</h4><p class="scene">When the family shops for a bigger bed, Engage brings the bedsheet sets and glow blankets in her favourite characters.</p>
+   <div class="q">“She picked the unicorn. Obviously.”</div>
+   <div class="prods"><span>fastrr Engage</span><span>fastrr Signals</span></div>
+   <div class="why"><p><b>One family, many orders, one brand.</b> Ages 1 to 13 is a long relationship.</p></div></div>
+   <div class="mock"><div class="big"><b>Towel → poncho → bedsheet set</b><span>one family, years of orders (illustrative)</span></div></div></div>
+ </div>
+</div>
+</div></section>
+
+<section class="band" id="grow"><div class="wrap">
+<div class="sec"><span class="eyeb">Grows with the child</span><h2>A journey from <em>1 to 13.</em></h2><p>Signals reads the range and size each parent buys, never the child’s details, and Engage offers the next stage at the right time.</p></div>
+<div class="cal">
+ <div class="cm"><span class="w">Baby</span><h4>Hooded towels</h4><p>The first purchase, often a gift.</p><div class="ch">→ toddler range next</div></div>
+ <div class="cm"><span class="w">Toddler</span><h4>Poncho towels</h4><p>Bath time with a character.</p><div class="ch">→ glow blanket at bedtime</div></div>
+ <div class="cm"><span class="w">Ages 3–7</span><h4>Glow blankets</h4><p>Bedtime that kids look forward to.</p><div class="ch">→ matching bedsheet set</div></div>
+ <div class="cm"><span class="w">Ages 8–13</span><h4>Bedsheet sets</h4><p>3, 4 and 5-piece sets for their own room.</p><div class="ch">→ new characters each season</div></div>
+ <div class="cm"><span class="w">Always</span><h4>Gifting</h4><p>Birthdays and festivals for nieces, nephews and friends’ kids.</p><div class="ch">→ occasion reminders</div></div>
+</div>
+<p class="note">Stages are illustrative. Signals tags describe the parent’s purchases only; no data about children is collected.</p>
+</div></section>
+
+<section class="band" id="collect"><div class="wrap">
+<div class="sec"><span class="eyeb">Collect the characters</span><h2>Turn a favourite character <em>into a full set.</em></h2><p>Each trigger gets a different message by segment, and every journey stops the moment the parent orders.</p></div>
+<div class="tblw"><table><thead><tr><th>Trigger</th><th>Segment (tags)</th><th>First touch</th><th>Message leads with</th><th>Then</th></tr></thead><tbody>
+<tr><td>First order delivered</td><td>Parent · one character</td><td>Week 3, after bedtime</td><td>“How’s bedtime going?”</td><td>Same character, next product</td></tr>
+<tr><td>New character drop</td><td>Collector · repeat buyer</td><td>Night before launch</td><td>Early access</td><td>Reminder at launch</td></tr>
+<tr><td>Cart left</td><td>Gifter · deadline</td><td>30 minutes</td><td>Delivery date to the gift address</td><td>WhatsApp → email</td></tr>
+<tr><td>Cart left</td><td>Parent · price-led</td><td>1 hour</td><td>Current offer</td><td>Meta retargeting</td></tr>
+<tr><td>Next stage</td><td>Baby or toddler range buyer</td><td>When the next range fits</td><td>The next product, same character</td><td>Glow blanket, then bedsheets</td></tr>
+<tr><td>Gone quiet</td><td>Lapsed parent</td><td>Before birthdays and festivals</td><td>New characters</td><td>Gifting edit</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="cod"><div class="wrap">
+<div class="sec"><span class="eyeb">Checkout + RTO</span><h2>Bigger baskets, <em>safer gifts.</em></h2><p>Each shopper sees options based on their risk score and Famyo’s rules, with same-character add-ons at checkout.</p></div>
+<div class="lanes">
+ <div class="lane" style="border-top-color:var(--green)"><h4 style="color:var(--green)">Low risk</h4><h3>Everything open</h3><p>Repeat buyers and clean delivery records.</p><div class="pills"><span class="pill">Prepaid</span><span class="pill">COD</span><span class="pill">Pay After Delivery</span></div></div>
+ <div class="lane" style="border-top-color:var(--amber)"><h4 style="color:var(--amber)">Medium / first order</h4><h3>Commit first</h3><p>Thin history or a few past refusals.</p><div class="pills"><span class="pill">Prepaid</span><span class="pill">Partial COD</span><span class="pill">Pay After Delivery</span><span class="pill x">COD</span></div></div>
+ <div class="lane" style="border-top-color:var(--red)"><h4 style="color:var(--red)">High risk</h4><h3>No cash at the door</h3><p>Repeated refusals or bad addresses across the network.</p><div class="pills"><span class="pill">Prepaid</span><span class="pill">Partial COD</span><span class="pill x">COD</span></div></div>
+</div>
+<div class="rules">
+ <div class="rule"><h4>Gift-address rule</h4><p>No full COD when shipping to someone else.</p></div>
+ <div class="rule"><h4>Same-character add-on</h4><p>The matching towel or bedsheet, suggested at checkout.</p></div>
+ <div class="rule"><h4>Pin code blocks</h4><p>Shiprocket’s high-RTO pin codes blocked for full COD to start.</p></div>
+ <div class="rule"><h4>Exchange first</h4><p>Post-delivery check points to the 7-day exchange before a return.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="suite"><div class="wrap">
+<div class="sec"><span class="eyeb">The fastrr suite</span><h2>Everything in the stories, <em>in one table.</em></h2></div>
+<div class="tblw"><table><thead><tr><th>Product</th><th>What it does for Famyo</th><th>In the story</th></tr></thead><tbody>
+<tr><td>fastrr Engage</td><td>Collect-the-set, grow-up journeys, character drops, occasion reminders, cart recovery, Meta retargeting</td><td>Ananya’s dino room · Priya’s poncho · Rohit’s next birthday</td></tr>
+<tr><td>fastrr Identify</td><td>Recognises 45–55% of anonymous visitors, across 220M+ addresses and 1B+ data points</td><td>Ananya from a reel · Rohit’s sister</td></tr>
+<tr><td>fastrr Signals</td><td>26+ buyer tags on the parent’s buying behaviour: range, character, gifting, timing, payment</td><td>All three parents</td></tr>
+<tr><td>fastrr Assist</td><td>24/7 answers on glow, care, sizes and the 7-day exchange from Famyo’s own content</td><td>Ananya’s washing question</td></tr>
+<tr><td>fastrr Checkout</td><td>98% pre-fill, same-character add-ons, Partial COD, Pay After Delivery</td><td>All three checkouts</td></tr>
+<tr><td>RTO rules</td><td>Risk scoring, gift-address rule, pin code blocks, confirmation before dispatch</td><td>Rohit’s gift</td></tr>
+<tr><td>EDD engine</td><td>98% accurate delivery dates on product page and checkout, from 8 lakh orders a day</td><td>Rohit’s Friday delivery</td></tr>
+<tr><td>fastrr Ads + AI Studio</td><td>Character reels per segment: bedtime for parents, gifts for gifters</td><td>Rohit’s shark towel ad</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec"><span class="eyeb">Already live</span><h2>Brands seeing it <em>work.</em></h2></div>
+<div class="proof">
+ <div class="pf"><b>+135%</b><h4>Blue Nectar</h4><p>More orders</p></div>
+ <div class="pf"><b>1,000+</b><h4>The Hatke</h4><p>Carts recovered at 8.1% conversion</p></div>
+ <div class="pf"><b>+17%</b><h4>Rare Rabbit</h4><p>Higher checkout conversion</p></div>
+ <div class="pf"><b>80→92%</b><h4>Fixderma</h4><p>Higher prepaid share</p></div>
+ <div class="pf"><b>24→14%</b><h4>A fashion brand</h4><p>Lower RTO</p></div>
+</div>
+</div></section>
+
+<section class="band" id="demo"><div class="wrap">
+<div class="cta"><span class="eyeb">Next step</span><h2>See it on <em>Famyo’s own</em> families.</h2><p class="l">A 30-minute walkthrough on famyo.in: how many visitors we’d identify, how many single-character buyers could complete a set, and how much repeat revenue could stay on your own site.</p>
+<div class="steps">
+ <div><span>01</span><h3>Demo</h3><p>Engage, Identify, Signals, Assist and Checkout, shown on Famyo’s store.</p></div>
+ <div><span>02</span><h3>Free audit</h3><p>Share recent order data; we estimate repeat rates by character and range, gifting RTO and identified visitors.</p></div>
+ <div><span>03</span><h3>Pilot</h3><p>Go live with collect-the-set and gifting journeys, reviewed together every week.</p></div>
+</div></div>
+</div></section>
+
+<footer><div class="wrap">
+<p>fastrr by Shiprocket · Prepared for Famyo · December 2026</p>
+<p>Ananya, Rohit and Priya are composite parents. UI mockups, timings, addresses, character names, risk-check values and tag values are illustrative, and prices are left blank. Categories, the 1–13 age range, sales channels and the 7-day return or exchange for unused products are from Famyo’s FAQ in December 2026 and may change. Signals tags describe the buying parent’s behaviour only; no data about children is collected or used. Assist repeats only Famyo’s own product and policy content. Messages go only to shoppers who have opted in. Performance figures come from fastrr’s live brand base and vary by business and setup. Commercials are shared separately.</p>
+</div></footer>
+
+<script>
+function show(k){document.querySelectorAll('.persona').forEach(e=>e.classList.toggle('on',e.id==='p-'+k));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.k===k));if(history.replaceState)history.replaceState(null,'','#'+k)}
+(function(){var h=location.hash.slice(1);if(['ananya','rohit','priya'].indexOf(h)>-1){show(h);setTimeout(function(){document.getElementById('shoppers').scrollIntoView()},50)}})();
+</script>
+</body>
+</html>
